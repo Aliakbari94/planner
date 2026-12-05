@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e9f9a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="پلنر رابین">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>پلنر رابین</title>
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;font-display:swap;src:local('Vazirmatn'),local('Vazirmatn Regular'),url(fonts/Vazirmatn-Regular.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:600;font-display:swap;src:local('Vazirmatn SemiBold'),local('Vazirmatn-SemiBold'),url(fonts/Vazirmatn-SemiBold.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:700;font-display:swap;src:local('Vazirmatn Bold'),local('Vazirmatn-Bold'),url(fonts/Vazirmatn-Bold.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:800;font-display:swap;src:local('Vazirmatn ExtraBold'),local('Vazirmatn-ExtraBold'),url(fonts/Vazirmatn-ExtraBold.woff2) format('woff2')}
+:root{--bg:#e6faf8;--card:#fff;--tx:#0f2f2e;--mut:#5f8583;--pr:#0e9f9a;--ac:#7fe3d8;--ok:#0f766e;--bd:#bfeee8;--onp:#fff}
+:root[data-theme=dark]{--bg:#0e1f20;--card:#162b2c;--tx:#e6fffb;--mut:#8fb8b4;--pr:#2dd4bf;--ac:#5eead4;--ok:#14b8a6;--bd:#264546;--onp:#062e2b}
+*{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;background:var(--bg);color:var(--tx);font:15px Vazirmatn,Tahoma,sans-serif}
+.w{max-width:820px;margin:auto;padding:12px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px;color:var(--pr)}
+button,select,input{font:inherit;color:inherit}
+button{border:0;border-radius:10px;padding:6px 12px;background:var(--card);cursor:pointer;border:1px solid var(--bd)}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap}
+.tabs .on,.pri{background:var(--pr);color:var(--onp);border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:12px}
+input,select{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px 10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row input[type=text]{flex:1;min-width:120px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.nav h2{margin:0;font-size:18px}.nav small{color:var(--mut);display:block}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
+.wk button{padding:4px 1px;font-size:11px}.wk .on{background:var(--ac);color:#06302c;border-color:var(--ac)}
+.t{display:flex;gap:8px;align-items:center;padding:4px 0}
+.t.d span{text-decoration:line-through;color:var(--mut)}
+.t span{flex:1}.t small{color:var(--mut)}.t button{padding:0 8px}
+.h{display:flex;gap:8px;border-top:1px dashed var(--bd);min-height:34px;padding:2px 0}
+.h b{width:50px;color:var(--mut);font-weight:400;cursor:pointer;font-size:13px}.h div{flex:1}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.g .hd{text-align:center;color:var(--mut);font-size:12px}
+.c{min-height:62px;border-radius:10px;border:1px solid var(--bd);padding:4px;background:var(--bg);cursor:pointer;font-size:13px}
+.c.td{border-color:var(--pr);border-width:2px}.c small{display:block;color:var(--mut);font-size:10px}
+.c i{font-style:normal;font-size:11px;background:var(--pr);color:var(--onp);border-radius:8px;padding:0 5px}
+table{width:100%;border-collapse:collapse}td,th{text-align:center;padding:4px;font-size:13px}td:first-child{text-align:right}
+.big{font-size:34px;font-weight:800;color:var(--ok)}.od{color:#ef4444}.tl{position:relative;margin-top:8px}
+.hl{position:absolute;right:0;left:0;border-top:1px dashed var(--bd)}
+.hl b{display:block;width:50px;height:56px;color:var(--mut);font-weight:400;cursor:pointer;font-size:13px;padding-top:2px}
+.bl{position:absolute;right:56px;left:0;top:0;bottom:0;pointer-events:none}
+.blk{position:absolute;pointer-events:auto;overflow:hidden;display:flex;gap:6px;align-items:flex-start;padding:3px 8px;border-radius:10px;background:var(--ac);color:var(--onb,#06302c);border-right:4px solid var(--pr);box-shadow:0 1px 3px #0002}
+.blk.d{opacity:.55}.blk.d b{text-decoration:line-through}
+.blk>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.blk.sm>div{flex-direction:row;gap:8px;align-items:center}
+.blk b{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk small{color:inherit;opacity:.8;font-size:11px;white-space:nowrap}
+.blk button{padding:0 6px;background:#fff6;border:0;color:inherit}
+.tm{color:var(--pr);font-weight:600;font-size:12px}.tp{direction:ltr;display:inline-flex;align-items:center;gap:2px}
+.mut{color:var(--mut)}
+@media(pointer:coarse){input,select{font-size:16px}.tabs button{min-height:42px}}
+[hidden]{display:none!important}
+.ov{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:12px;z-index:20}
+.ov .card{max-width:420px;width:100%;margin:0}.ov p{margin:8px 0 12px;line-height:1.8}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 16px;box-shadow:0 2px 8px #0003;z-index:30;max-width:90vw}
+.toast.er{border-color:#ef4444;color:#ef4444}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>🗓️ پلنر رابین</h1>
+<div class="row"><select id="th" onchange="S.theme=this.value;save();R()"><option value="teal">🌊 فیروزه‌ای</option><option value="spring">🌸 بهار</option><option value="summer">☀️ تابستان</option><option value="autumn">🍂 پاییز</option><option value="winter">❄️ زمستان</option><option value="custom">🎨 دلخواه</option></select><input type="color" id="cc" title="رنگ دلخواه" oninput="S.custom=this.value;save();ap()" style="padding:0;width:34px;height:32px"><button onclick="S.greg=!S.greg;save();R()">میلادی</button><button onclick="S.dark=!S.dark;save();R()">🌙 / ☀️</button><button onclick="ex()">خروجی</button><button onclick="$('#fi').click()">ورودی</button><input id="fi" type="file" hidden onchange="im(this)"></div></header>
+<div class="tabs" id="tb"></div>
+<div id="app"></div>
+</div>
+<div class="ov" id="dlg" hidden><div class="card"><b>بازگرداندن بکاپ</b><p id="dlgt"></p><div class="row"><button class="pri" onclick="impOk()">بله، جایگزین کن</button><button onclick="impNo()">انصراف</button></div></div></div>
+<div class="toast" id="msg" hidden></div>
+<script>
+const K='planner-v1',$=s=>document.querySelector(s),p=n=>String(n).padStart(2,'0'),uid=()=>Math.random().toString(36).slice(2,9);
+const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WD=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const SH=['شنبه','۱شنبه','۲شنبه','۳شنبه','۴شنبه','۵شنبه','جمعه'];
+const dg=s=>s.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),rg=x=>dg(x.time)+(x.end?'–'+dg(x.end):'');
+const fa=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+const pd=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const wi=s=>(pd(s).getDay()+1)%7;
+const JF=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+const jp=s=>{const o={};JF.formatToParts(pd(s)).forEach(x=>o[x.type]=parseInt(x.value));return o};
+const ms=s=>{while(jp(s).day>1)s=add(s,-1);return s};
+const gd=s=>pd(s).toLocaleDateString('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
+const lbl=s=>{const j=jp(s);return WD[wi(s)]+' '+fa(j.day)+' '+MN[j.month-1]+' '+fa(j.year)};
+let S={tasks:[],habits:[],dark:matchMedia('(prefers-color-scheme:dark)').matches,greg:false,theme:'teal',custom:'#0e9f9a'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+S.tasks.forEach(x=>{if(x.time&&x.time.length==2)x.time+=':00'});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const today=iso(new Date());let V='day',T=today,M=today,hour='';
+const TB={day:'روز',month:'ماه',tasks:'کارها',habits:'عادت‌ها',rep:'گزارش'};
+const tk=d=>S.tasks.filter(x=>x.date==d);
+function item(x){return `<div class="t ${x.done?'d':''}"><input type="checkbox" ${x.done?'checked':''} onchange="tg('${x.id}')">${x.time?`<small class="tm">${rg(x)}</small>`:''}<span>${esc(x.title)}</span><small>${esc(x.project||'')}</small><button onclick="del('${x.id}')">×</button></div>`}
+function tg(id){const x=S.tasks.find(t=>t.id==id);x.done=!x.done;save();R()}
+function del(id){S.tasks=S.tasks.filter(t=>t.id!=id);save();R()}
+function go(d){T=d;V='day';R()}
+const tp=(id,h)=>`<span id="${id}" class="tp"><select><option value="">--</option>${[...Array(24)].map((_,i)=>`<option value="${p(i)}" ${p(i)==h?'selected':''}>${dg(p(i))}</option>`).join('')}</select>:<select>${[...Array(12)].map((_,i)=>`<option value="${p(i*5)}">${dg(p(i*5))}</option>`).join('')}</select></span>`;
+const gt=id=>{const[a,b]=$('#'+id).querySelectorAll('select');return a.value?a.value+':'+b.value:''};
+function addT(){const t=$('#nt').value.trim();if(!t)return;const s=gt('ns');let e=gt('ne');if(!s||e<=s)e='';S.tasks.push({id:uid(),title:t,date:T,time:s,end:e,project:$('#np').value.trim(),done:false});hour='';save();R()}
+function nm(n){M=n>0?ms(add(ms(M),32)):ms(add(ms(M),-1));R()}
+function day(){
+  let ws=T;while(wi(ws)>0)ws=add(ws,-1);
+  let h=`<div class="card"><div class="nav"><button onclick="T=add(T,-1);R()">‹</button><h2>${lbl(T)}${S.greg?`<small>${gd(T)}</small>`:''}</h2><button onclick="T=add(T,1);R()">›</button></div><div class="wk">`;
+  for(let i=0;i<7;i++){const d=add(ws,i);h+=`<button class="${d==T?'on':''}" onclick="go('${d}')">${WD[i]}<br>${fa(jp(d).day)}</button>`}
+  h+=`</div><div class="row"><input type="text" id="nt" placeholder="کار جدید…" onkeydown="if(event.key=='Enter')addT()"><input type="text" id="np" placeholder="پروژه" style="max-width:110px;flex:none"><span class="mut">از ${tp('ns',hour)}</span><span class="mut">تا ${tp('ne','')}</span><button class="pri" onclick="addT()">افزودن</button></div></div><div class="card">`;
+  const L=tk(T);h+=L.filter(x=>!x.time).map(item).join('')||'';
+  const m=t=>+t.slice(0,2)*60+ +t.slice(3,5),HH=56,Q=L.filter(x=>x.time).sort((a,b)=>a.time<b.time?-1:1);
+  const lo=Math.min(6,...Q.map(x=>+x.time.slice(0,2))),ends=[],ln={};
+  Q.forEach(x=>{const a=m(x.time),e=a+Math.max(x.end?m(x.end)-a:30,30);let k=ends.findIndex(v=>v<=a);if(k<0){k=ends.length;ends.push(0)}ends[k]=e;ln[x.id]=k});
+  const n=Math.max(1,ends.length);
+  h+=`<div class="tl" style="height:${(24-lo)*HH}px">`;
+  for(let i=lo;i<24;i++)h+=`<div class="hl" style="top:${(i-lo)*HH}px"><b onclick="hour='${p(i)}';R();$('#nt').focus()">${fa(i)}:۰۰</b></div>`;
+  h+='<div class="bl">';
+  Q.forEach(x=>{const a=m(x.time),du=Math.max(x.end?m(x.end)-a:30,30),ht=Math.max(du*HH/60-2,26);
+    h+=`<div class="blk ${x.done?'d':''} ${ht<46?'sm':''}" style="top:${(a-lo*60)*HH/60}px;height:${ht}px;right:${ln[x.id]*100/n}%;width:calc(${100/n}% - 3px)"><input type="checkbox" ${x.done?'checked':''} onchange="tg('${x.id}')"><div><b>${esc(x.title)}</b><small>${rg(x)}${x.project?' · '+esc(x.project):''}</small></div><button onclick="del('${x.id}')">×</button></div>`});
+  h+='</div></div>';
+  return h+'</div>'}
+function month(){
+  const st=ms(M),j=jp(st);let h=`<div class="card"><div class="nav"><button onclick="nm(-1)">‹</button><h2>${MN[j.month-1]} ${fa(j.year)}</h2><button onclick="nm(1)">›</button></div><div class="g">`;
+  WD.forEach(w=>h+=`<div class="hd">${w.slice(0,1)}</div>`);
+  for(let i=0;i<wi(st);i++)h+='<div></div>';
+  for(let d=st;jp(d).month==j.month;d=add(d,1)){const L=tk(d),k=L.filter(x=>x.done).length;
+    h+=`<div class="c ${d==today?'td':''}" onclick="go('${d}')">${fa(jp(d).day)}${S.greg?`<small>${pd(d).getDate()}/${pd(d).getMonth()+1}</small>`:''}${L.length?`<br><i>${fa(k)}/${fa(L.length)}</i>`:''}</div>`}
+  return h+'</div></div>'}
+function tasks(){
+  const G={};S.tasks.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(x=>(G[x.project||'بدون پروژه']??=[]).push(x));
+  let h='';for(const k in G)h+=`<div class="card"><b>${esc(k)}</b>${G[k].map(x=>item(x).replace('<small>',`<small class="${!x.done&&x.date<today?'od':''}">${lbl(x.date)} `)).join('')}</div>`;
+  return h||'<div class="card mut">هنوز کاری ثبت نشده. از تب «روز» اضافه کن.</div>'}
+function hab(){
+  let ws=T;while(wi(ws)>0)ws=add(ws,-1);
+  let h=`<div class="card"><div class="row"><input type="text" id="hn" placeholder="عادت جدید…"><button class="pri" onclick="const v=$('#hn').value.trim();if(v){S.habits.push({id:uid(),name:v,days:{}});save();R()}">افزودن</button></div></div><div class="card"><table><tr><th></th>`;
+  for(let i=0;i<7;i++)h+=`<th>${WD[i].slice(0,1)}<br>${fa(jp(add(ws,i)).day)}</th>`;
+  h+='<th>🔥</th><th></th></tr>';
+  S.habits.forEach(x=>{let s=0;for(let d=today;x.days[d]||(d==today&&(d=add(d,-1),x.days[d]));d=add(d,-1))s++;
+    h+=`<tr><td>${esc(x.name)}</td>`;for(let i=0;i<7;i++){const d=add(ws,i);h+=`<td><input type="checkbox" ${x.days[d]?'checked':''} onchange="hb('${x.id}','${d}')"></td>`}
+    h+=`<td>${fa(s)}</td><td><button onclick="S.habits=S.habits.filter(z=>z.id!='${x.id}');save();R()">×</button></td></tr>`});
+  return h+'</table></div>'}
+function hb(id,d){const x=S.habits.find(z=>z.id==id);x.days[d]?delete x.days[d]:x.days[d]=1;save();R()}
+function rep(){
+  const D=[];for(let i=13;i>=0;i--)D.push(add(today,-i));
+  const mx=Math.max(1,...D.map(d=>tk(d).length));let svg='<svg viewBox="0 0 430 170" width="100%">';
+  D.forEach((d,i)=>{const n=tk(d).length,k=tk(d).filter(x=>x.done).length,u=120/mx,x=395-i*29;
+    svg+=`<rect x="${x}" y="${140-n*u}" width="20" height="${n*u}" rx="4" fill="var(--ac)" opacity=".5"/><rect x="${x}" y="${140-k*u}" width="20" height="${k*u}" rx="4" fill="var(--ok)"/><text x="${x+10}" y="158" font-size="10" text-anchor="middle" fill="var(--mut)">${fa(jp(d).day)}</text>`});
+  svg+='</svg>';
+  const P=S.tasks.filter(x=>x.date<=today&&x.date>add(today,-30)),dn=P.filter(x=>x.done).length,od=S.tasks.filter(x=>!x.done&&x.date<today).sort((a,b)=>a.date<b.date?-1:1);
+  return `<div class="card"><b>۳۰ روز گذشته</b><div class="big">${fa(P.length?Math.round(dn/P.length*100):0)}٪</div><span class="mut">${fa(dn)} کار انجام‌شده از ${fa(P.length)} کار برنامه‌ریزی‌شده</span></div>
+<div class="card"><b>۱۴ روز اخیر</b> <span class="mut">(<span style="color:var(--ok)">■</span> انجام‌شده، <span style="color:var(--ac)">■</span> برنامه‌ریزی‌شده)</span>${svg}</div>
+<div class="card"><b class="od">عقب‌افتاده‌ها (${fa(od.length)})</b>${od.map(x=>`<div class="t"><span>${esc(x.title)}</span><small>${lbl(x.date)}</small><button onclick="go('${x.date}')">برو</button></div>`).join('')||'<div class="mut">همه‌چیز سر وقته 🎉</div>'}</div>`}
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mx=(a,b,t)=>{a=hx(a);b=hx(b);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')},lum=c=>{const[r,g,b]=hx(c);return(.299*r+.587*g+.114*b)/255};
+const PAL={teal:'#0e9f9a',spring:'#ec6aa5',summer:'#f59e0b',autumn:'#c2571a',winter:'#3b82f6'};
+function ap(){const c=S.theme=='custom'?S.custom:PAL[S.theme]||PAL.teal,W='#ffffff',B='#000000';
+  const v=S.dark?{bg:mx(c,B,.88),card:mx(c,B,.82),bd:mx(c,B,.65),tx:mx(c,W,.9),mut:mx(c,W,.55),pr:mx(c,W,.2),ac:mx(c,W,.3),ok:mx(c,W,.1)}:{bg:mx(c,W,.9),card:'#ffffff',bd:mx(c,W,.7),tx:mx(c,B,.8),mut:mx(c,'#808080',.5),pr:c,ac:mx(c,W,.5),ok:mx(c,B,.3)};
+  v.onp=lum(v.pr)>.6?'#1a1a1a':'#ffffff';v.onb=lum(v.ac)>.55?'#1a1a1a':'#ffffff';for(const k in v)document.documentElement.style.setProperty('--'+k,v[k]);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=v.bg}
+function R(){
+  document.documentElement.dataset.theme=S.dark?'dark':'light';ap();
+  $('#th').value=S.theme;$('#cc').value=S.custom;$('#cc').style.display=S.theme=='custom'?'':'none';
+  $('#tb').innerHTML=Object.keys(TB).map(k=>`<button class="${V==k?'on':''}" onclick="V='${k}';R()">${TB[k]}</button>`).join('');
+  $('#app').innerHTML={day,month,tasks,habits:hab,rep}[V]()}
+async function ex(){const txt=JSON.stringify(S),nm='planner-backup-'+today;
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare){try{const f=new File([txt],nm+'.json.txt',{type:'text/plain'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بکاپ پلنر'});return}}catch(e){if(e&&e.name=='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nm+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+let pend=null,mt;
+function note(t,er){const m=$('#msg');m.textContent=t;m.className='toast'+(er?' er':'');m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,4000)}
+function fixT(L){L.forEach(x=>{if(x.time&&x.time.length==2)x.time+=':00';if(x.end&&x.end.length==2)x.end+=':00'})}
+function im(i){const f=i.files[0];i.value='';if(!f)return;const r=new FileReader();
+  r.onerror=()=>note('خواندن فایل ممکن نشد.',1);
+  r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){return note('این فایل بکاپ پلنر نیست یا خراب است.',1)}
+    const okT=Array.isArray(o&&o.tasks)&&o.tasks.every(x=>x&&typeof x.title=='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date));
+    const okH=!o||o.habits===undefined||Array.isArray(o.habits);
+    if(!o||typeof o!='object'||!okT||!okH)return note('این فایل بکاپ پلنر نیست یا خراب است.',1);
+    pend=o;const n=o.tasks.length,h=(o.habits||[]).length;
+    $('#dlgt').textContent=`این بکاپ ${fa(n)} کار و ${fa(h)} عادت دارد. همه کارها، عادت‌ها و تنظیمات فعلی با اطلاعات بکاپ جایگزین می‌شوند و این کار قابل برگشت نیست. پیشنهاد می‌شود قبلش با «خروجی» از اطلاعات فعلی بکاپ بگیرید.`;
+    $('#dlg').hidden=false};
+  r.readAsText(f)}
+function impNo(){pend=null;$('#dlg').hidden=true}
+function impOk(){if(!pend)return;const o=pend;pend=null;$('#dlg').hidden=true;
+  S={tasks:[],habits:[],dark:S.dark,greg:false,theme:'teal',custom:'#0e9f9a',...o};
+  S.tasks.forEach(x=>{x.id=x.id||uid();x.done=!!x.done});S.habits=(S.habits||[]).map(x=>({id:x.id||uid(),name:String(x.name||''),days:x.days||{}}));fixT(S.tasks);
+  save();R();note('بکاپ با موفقیت بازگردانده شد.')}
+R();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
